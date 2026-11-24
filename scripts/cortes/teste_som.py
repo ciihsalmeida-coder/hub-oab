@@ -71,6 +71,13 @@ def main(audio_id, video_id, inicio, dur, atraso, corte_url):
                            capture_output=True, text=True).stderr
         linhas = [l.split("]")[-1].strip() for l in r.splitlines() if "RMS level dB" in l or "Noise floor dB" in l]
         print(nome, linhas[-2:])
+        with open(f"versoes/{nome}.mp4", "rb") as arq:
+            req = urllib.request.Request(
+                f"{os.environ['SUPABASE_URL']}/storage/v1/object/cortes/testes-som/{nome}.mp4", data=arq.read(), method="POST")
+            req.add_header("apikey", os.environ["SUPABASE_SECRET_KEY"])
+            req.add_header("Content-Type", "video/mp4")
+            req.add_header("x-upsert", "true")
+            urllib.request.urlopen(req, timeout=600).read()
 
 
 if __name__ == "__main__":

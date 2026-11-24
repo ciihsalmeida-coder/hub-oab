@@ -31,6 +31,8 @@ jobs:
       - name: Gerar versões
         env:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          SUPABASE_URL: https://fznihnlsnshbkfkkisvg.supabase.co
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
         run: >
           python scripts/cortes/teste_som.py "${{ inputs.audio_id }}" "${{ inputs.video_id }}"
           "${{ inputs.inicio }}" "${{ inputs.duracao }}" "${{ inputs.atraso }}" "${{ inputs.corte_url }}"
