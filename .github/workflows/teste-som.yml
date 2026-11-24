@@ -1,0 +1,40 @@
+# Teste manual: versões do som de um trecho (mesa x câmera, com e sem limpeza) para escolher a melhor.
+name: Teste de som
+
+on:
+  workflow_dispatch:
+    inputs:
+      audio_id: {description: "Drive id do áudio da mesa", required: true}
+      video_id: {description: "Drive id do vídeo da câmera", required: true}
+      inicio: {description: "Início no áudio (s)", required: true}
+      duracao: {description: "Duração (s)", required: true}
+      atraso: {description: "Atraso do vídeo em relação ao áudio (s)", required: true}
+      corte_url: {description: "URL do corte publicado (para a imagem)", required: true}
+
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Liberar disco
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Instalar
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install --quiet "numpy<2" google-auth requests
+          pip install --quiet torch==2.0.1 torchaudio==2.0.2 --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet deepfilternet==0.5.6
+      - name: Gerar versões
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+        run: >
+          python scripts/cortes/teste_som.py "${{ inputs.audio_id }}" "${{ inputs.video_id }}"
+          "${{ inputs.inicio }}" "${{ inputs.duracao }}" "${{ inputs.atraso }}" "${{ inputs.corte_url }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: versoes-som
+          path: versoes/
