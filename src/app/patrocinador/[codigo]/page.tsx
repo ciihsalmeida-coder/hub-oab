@@ -41,18 +41,30 @@ export default async function KitPatrocinador({
       <FaixaLocal />
 
       <div className="mx-auto max-w-3xl space-y-10 px-4 py-8">
-        <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <section className="grid grid-cols-3 gap-3">
           {[
-            ["3 dias", "11 a 13 de novembro"],
+            ["3 dias", "de congresso"],
             ["10", "painéis"],
             ["59", "palestrantes"],
-            ["6.500", "fotos do evento"],
           ].map(([n, t]) => (
             <div key={t} className="rounded-2xl border border-line bg-card p-4 text-center">
               <p className="text-2xl font-extrabold text-navy">{n}</p>
               <p className="text-xs text-muted">{t}</p>
             </div>
           ))}
+        </section>
+
+        <section className="rounded-2xl border border-line bg-card p-5">
+          <h2 className="text-sm font-extrabold tracking-[0.15em] text-navy uppercase">
+            No palco, ao lado da sua marca
+          </h2>
+          <ul className="mt-3 space-y-2 text-sm leading-snug">
+            <li><strong>Amyr Klink</strong>, navegador, na palestra de abertura</li>
+            <li><strong>Frederico Carvalho Dias</strong>, diretor-geral da ANTAQ</li>
+            <li><strong>Juliano Mandelli</strong>, presidente da OAB/SC</li>
+            <li><strong>Marcus Vinicius Furtado Coêlho</strong>, ex-presidente nacional da OAB</li>
+            <li>Diretores da ANTAQ, desembargadores e lideranças do setor portuário e aduaneiro</li>
+          </ul>
         </section>
 
         {p.destaque && (
