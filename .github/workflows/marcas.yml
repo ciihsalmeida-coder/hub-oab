@@ -10,6 +10,9 @@ on:
       limite:
         description: "Opcional: analisar só N fotos (teste)"
         default: ""
+      originais:
+        description: "1 = 'pastas' são ids de fotos; copia os originais para o storage"
+        default: ""
       so_miniatura:
         description: "1 = só fazer miniaturas, sem IA (escolha a olho)"
         default: ""
@@ -32,4 +35,5 @@ jobs:
           PASTAS: ${{ inputs.pastas }}
           LIMITE: ${{ inputs.limite }}
           SO_MINIATURA: ${{ inputs.so_miniatura }}
+          ORIGINAIS: ${{ inputs.originais }}
         run: python scripts/patrocinio/marcas.py $PASTAS

@@ -141,6 +141,14 @@ def miniatura(item):
 
 
 def main(pastas):
+    if os.environ.get("ORIGINAIS"):
+        # Aqui "pastas" são ids de fotos: copia o arquivo original (resolução cheia) para o storage.
+        for drive_id in pastas:
+            supabase("POST", f"/storage/v1/object/fotos/patrocinio/orig/{drive_id}.jpg",
+                     drive(f"files/{drive_id}?alt=media&supportsAllDrives=true", bruto=True),
+                     {"Content-Type": "image/jpeg", "x-upsert": "true"}, bruto=True)
+            print(f"original copiado: {drive_id}", flush=True)
+        return
     if os.environ.get("SO_MINIATURA"):
         fotos = [f for p in pastas for f in listar(p) if not f[1].startswith("._")]
         print(f"{len(fotos)} fotos", flush=True)
