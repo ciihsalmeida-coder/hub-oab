@@ -7,6 +7,9 @@ on:
       pastas:
         description: "Ids das pastas do Drive, separados por espaço"
         required: true
+      limite:
+        description: "Opcional: analisar só N fotos (teste)"
+        default: ""
 
 jobs:
   marcas:
@@ -24,4 +27,5 @@ jobs:
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           PASTAS: ${{ inputs.pastas }}
+          LIMITE: ${{ inputs.limite }}
         run: python scripts/patrocinio/marcas.py $PASTAS

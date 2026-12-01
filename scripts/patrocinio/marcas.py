@@ -129,6 +129,8 @@ def main(pastas):
     feitos = {l["drive_id"] for l in supabase("GET", "/rest/v1/marcas_fotos?erro=is.null&select=drive_id&limit=100000")}
     fotos = [f for p in pastas for f in listar(p)]
     faltam = [f for f in fotos if f[0] not in feitos]
+    if os.environ.get("LIMITE"):
+        faltam = faltam[:: max(1, len(faltam) // int(os.environ["LIMITE"]))][: int(os.environ["LIMITE"])]
     print(f"{len(fotos)} fotos nas pastas, {len(faltam)} para analisar", flush=True)
     with ThreadPoolExecutor(6) as ex:
         list(ex.map(analisar, faltam))
