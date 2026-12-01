@@ -125,8 +125,32 @@ def analisar(item):
     supabase("POST", "/rest/v1/marcas_fotos", [linha], {"Prefer": "resolution=merge-duplicates"})
 
 
+def miniatura(item):
+    """Sem IA: só guarda uma miniatura (480 px) e uma cópia de 1600 px para escolher as fotos a olho."""
+    drive_id, nome, pasta = item
+    try:
+        im = ImageOps.exif_transpose(Image.open(io.BytesIO(drive(f"files/{drive_id}?alt=media&supportsAllDrives=true", bruto=True))))
+        im = im.convert("RGB")
+        for destino, lado, q in ((f"patrocinio/mini/{drive_id}.jpg", 480, 80), (f"patrocinio/{drive_id}.jpg", 1600, 88)):
+            supabase("POST", f"/storage/v1/object/fotos/{destino}", jpeg(im, lado, q),
+                     {"Content-Type": "image/jpeg", "x-upsert": "true", "cache-control": "31536000"}, bruto=True)
+        return {"id": drive_id, "nome": nome, "pasta": pasta}
+    except Exception as erro:  # noqa: BLE001 - registra e segue
+        print(f"{nome}: ERRO {erro}", flush=True)
+        return None
+
+
 def main(pastas):
-    feitos = {l["drive_id"] for l in supabase("GET", "/rest/v1/marcas_fotos?erro=is.null&select=drive_id&limit=100000")}
+    if os.environ.get("SO_MINIATURA"):
+        fotos = [f for p in pastas for f in listar(p) if not f[1].startswith("._")]
+        print(f"{len(fotos)} fotos", flush=True)
+        with ThreadPoolExecutor(12) as ex:
+            feitas = [r for r in ex.map(miniatura, fotos) if r]
+        supabase("POST", "/storage/v1/object/fotos/patrocinio/lista.json", json.dumps(feitas).encode(),
+                 {"Content-Type": "application/json", "x-upsert": "true"}, bruto=True)
+        print(f"{len(feitas)} miniaturas prontas", flush=True)
+        return
+    feitos ={l["drive_id"] for l in supabase("GET", "/rest/v1/marcas_fotos?erro=is.null&select=drive_id&limit=100000")}
     fotos = [f for p in pastas for f in listar(p)]
     faltam = [f for f in fotos if f[0] not in feitos]
     if os.environ.get("LIMITE"):
