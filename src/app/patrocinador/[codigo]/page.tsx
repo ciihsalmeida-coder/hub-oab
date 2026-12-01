@@ -80,16 +80,19 @@ export default async function KitPatrocinador({
           <p className="mt-1 text-sm text-muted">
             Toque em baixar para salvar cada foto em alta resolução.
           </p>
-          <div className="mt-3 grid gap-4 sm:grid-cols-2">
+          <div className="mt-3 grid items-start gap-4 sm:grid-cols-2">
             {p.fotos.map((f) => (
-              <figure key={f.arquivo} className="overflow-hidden rounded-2xl bg-card shadow-sm">
+              <figure
+                key={f.arquivo}
+                className={`overflow-hidden rounded-2xl bg-card shadow-sm ${f.largo ? "sm:col-span-2" : ""}`}
+              >
                 <a href={`/patrocinio/fotos/${f.arquivo}.jpg`} target="_blank" rel="noreferrer">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={`/patrocinio/fotos/${f.arquivo}-mini.jpg`}
                     alt={f.legenda}
                     loading="lazy"
-                    className="block max-h-[480px] w-full bg-navy object-contain"
+                    className={`block w-full object-contain ${f.largo ? "bg-white" : "max-h-[480px] bg-navy"}`}
                   />
                 </a>
                 <figcaption className="p-3">

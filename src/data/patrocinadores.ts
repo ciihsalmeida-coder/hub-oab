@@ -1,7 +1,7 @@
 // Kit dos patrocinadores: cada um recebe um link secreto (/patrocinador/<slug>-<token>) com as fotos
 // em que a marca aparece. As fotos ficam em public/patrocinio/fotos (NN.jpg = 2400 px, NN-mini.jpg).
 
-export type FotoPatrocinio = { arquivo: string; legenda: string };
+export type FotoPatrocinio = { arquivo: string; legenda: string; largo?: boolean };
 
 export type Patrocinador = {
   slug: string;
@@ -15,7 +15,7 @@ export type Patrocinador = {
 
 // Fotos comuns a todas as cotas: faixa de marcas no palco e no backdrop.
 export const FOTOS_GERAIS: FotoPatrocinio[] = [
-  { arquivo: "03", legenda: "Backdrop de fotos do congresso, com a faixa de marcas" },
+  { arquivo: "backdrop", legenda: "Backdrop de fotos do congresso, com a faixa de patrocinadores" },
 ];
 
 export const PATROCINADORES: Patrocinador[] = [
@@ -28,7 +28,7 @@ export const PATROCINADORES: Patrocinador[] = [
     destaque: "Sacolas da Portonave em todos os lugares da plenária",
     fotos: [
       { arquivo: "10", legenda: "Totem dos patrocinadores Diamante, ao lado do palco" },
-      { arquivo: "d-diamante", legenda: "Sua marca na faixa de patrocinadores do backdrop (detalhe)" },
+      { arquivo: "faixa", legenda: "Faixa de patrocinadores do backdrop: Portonave entre os patrocinadores Diamante", largo: true },
       { arquivo: "19", legenda: "Sacola da Portonave entregue em cada lugar da plenária" },
       { arquivo: "20", legenda: "Plenária com as sacolas da Portonave" },
       ...FOTOS_GERAIS,
