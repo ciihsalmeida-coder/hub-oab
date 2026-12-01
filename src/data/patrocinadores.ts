@@ -16,8 +16,6 @@ export type Patrocinador = {
 // Fotos comuns a todas as cotas: faixa de marcas no palco e no backdrop.
 export const FOTOS_GERAIS: FotoPatrocinio[] = [
   { arquivo: "03", legenda: "Backdrop de fotos do congresso, com a faixa de marcas" },
-  { arquivo: "01", legenda: "Palco da abertura, com a faixa de marcas no telão" },
-  { arquivo: "04", legenda: "Participantes no backdrop, com a faixa de marcas" },
 ];
 
 export const PATROCINADORES: Patrocinador[] = [
