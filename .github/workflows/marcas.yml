@@ -1,0 +1,27 @@
+# Manual: procura os logos dos patrocinadores nas fotos do fotógrafo (kit dos patrocinadores).
+name: Marcas nas fotos
+
+on:
+  workflow_dispatch:
+    inputs:
+      pastas:
+        description: "Ids das pastas do Drive, separados por espaço"
+        required: true
+
+jobs:
+  marcas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet google-auth requests pillow
+      - name: Analisar fotos
+        env:
+          SUPABASE_URL: https://fznihnlsnshbkfkkisvg.supabase.co
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          PASTAS: ${{ inputs.pastas }}
+        run: python scripts/patrocinio/marcas.py $PASTAS
