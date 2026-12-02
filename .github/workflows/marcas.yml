@@ -10,6 +10,9 @@ on:
       limite:
         description: "Opcional: analisar só N fotos (teste)"
         default: ""
+      quadros:
+        description: "1 = 'pastas' são ids de vídeos; faz folhas de quadros"
+        default: ""
       originais:
         description: "1 = 'pastas' são ids de fotos; copia os originais para o storage"
         default: ""
@@ -26,7 +29,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install --quiet google-auth requests pillow
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core && pip install --quiet google-auth requests pillow
       - name: Analisar fotos
         env:
           SUPABASE_URL: https://fznihnlsnshbkfkkisvg.supabase.co
@@ -36,4 +39,5 @@ jobs:
           LIMITE: ${{ inputs.limite }}
           SO_MINIATURA: ${{ inputs.so_miniatura }}
           ORIGINAIS: ${{ inputs.originais }}
+          QUADROS: ${{ inputs.quadros }}
         run: python scripts/patrocinio/marcas.py $PASTAS

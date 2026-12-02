@@ -141,6 +141,10 @@ def miniatura(item):
 
 
 def main(pastas):
+    if os.environ.get("QUADROS"):
+        import quadros
+        quadros.main(pastas)
+        return
     if os.environ.get("ORIGINAIS"):
         # Aqui "pastas" são ids de fotos: copia o arquivo original (resolução cheia) para o storage.
         for drive_id in pastas:
