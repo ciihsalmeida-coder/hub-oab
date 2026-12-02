@@ -1,0 +1,31 @@
+# Manual: folhas de quadros de vídeos do Drive (kit dos patrocinadores).
+name: Quadros de vídeos
+
+on:
+  workflow_dispatch:
+    inputs:
+      videos:
+        description: "Ids dos vídeos no Drive, separados por espaço"
+        required: true
+
+jobs:
+  quadros:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Liberar disco
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install --quiet google-auth requests pillow
+      - name: Quadros
+        env:
+          SUPABASE_URL: https://fznihnlsnshbkfkkisvg.supabase.co
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          VIDEOS: ${{ inputs.videos }}
+        run: python scripts/patrocinio/quadros.py $VIDEOS
