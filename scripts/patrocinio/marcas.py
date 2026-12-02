@@ -141,6 +141,23 @@ def miniatura(item):
 
 
 def main(pastas):
+    if os.environ.get("TRECHOS"):
+        # "pastas" = itens id:inicio:duracao; corta o trecho em 1080p alta qualidade e sobe no storage.
+        import subprocess, tempfile
+        for item in pastas:
+            vid, ini, dur = item.split(":")
+            with tempfile.TemporaryDirectory() as tmp:
+                origem, saida = os.path.join(tmp, "v.mp4"), os.path.join(tmp, "t.mp4")
+                with open(origem, "wb") as f:
+                    f.write(drive(f"files/{vid}?alt=media&supportsAllDrives=true", bruto=True))
+                subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", ini, "-t", dur, "-i", origem,
+                                "-vf", "scale=-2:1080", "-c:v", "libx264", "-crf", "16", "-preset", "slow",
+                                "-pix_fmt", "yuv420p", "-an", saida], check=True)
+                with open(saida, "rb") as f:
+                    supabase("POST", f"/storage/v1/object/fotos/patrocinio/trechos/{vid}-{ini}.mp4", f.read(),
+                             {"Content-Type": "video/mp4", "x-upsert": "true"}, bruto=True)
+                print(f"trecho {vid} {ini}+{dur}", flush=True)
+        return
     if os.environ.get("QUADROS"):
         import quadros
         quadros.main(pastas)

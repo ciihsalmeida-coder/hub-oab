@@ -10,6 +10,9 @@ on:
       limite:
         description: "Opcional: analisar só N fotos (teste)"
         default: ""
+      trechos:
+        description: "1 = 'pastas' são id:inicio:duracao; corta trechos"
+        default: ""
       quadros:
         description: "1 = 'pastas' são ids de vídeos; faz folhas de quadros"
         default: ""
@@ -40,4 +43,5 @@ jobs:
           SO_MINIATURA: ${{ inputs.so_miniatura }}
           ORIGINAIS: ${{ inputs.originais }}
           QUADROS: ${{ inputs.quadros }}
+          TRECHOS: ${{ inputs.trechos }}
         run: python scripts/patrocinio/marcas.py $PASTAS
