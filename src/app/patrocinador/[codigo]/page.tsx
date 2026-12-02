@@ -73,6 +73,33 @@ export default async function KitPatrocinador({
           </p>
         )}
 
+        {p.video && (
+          <section>
+            <h2 className="text-sm font-extrabold tracking-[0.15em] text-navy uppercase">
+              Vídeo da sua marca no congresso
+            </h2>
+            <div className="mt-3 overflow-hidden rounded-2xl bg-card shadow-sm">
+              <video
+                src={`/patrocinio/videos/${p.video}.mp4`}
+                poster={`/patrocinio/videos/${p.video}.jpg`}
+                controls
+                playsInline
+                preload="metadata"
+                className="aspect-video w-full bg-navy"
+              />
+              <div className="p-3">
+                <Salvar
+                  url={`/patrocinio/videos/${p.video}.mp4`}
+                  titulo={`${p.nome} - congresso OAB`}
+                  tipo="video"
+                  evento="baixou_video"
+                  alvo={`patrocinador-${p.slug}`}
+                />
+              </div>
+            </div>
+          </section>
+        )}
+
         <section>
           <h2 className="text-sm font-extrabold tracking-[0.15em] text-navy uppercase">
             Sua marca no congresso

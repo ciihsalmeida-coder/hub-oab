@@ -11,6 +11,7 @@ export type Patrocinador = {
   logo: string;
   fotos: FotoPatrocinio[];
   destaque?: string; // ação própria da marca no evento (ex.: sacolas)
+  video?: string; // nome do arquivo em public/patrocinio/videos (sem extensão)
 };
 
 // Fotos comuns a todas as cotas: faixa de marcas no palco e no backdrop.
@@ -40,6 +41,7 @@ export const PATROCINADORES: Patrocinador[] = [
     nome: "Portos de Imbituba e Laguna",
     cota: "Patrocinador Bronze",
     logo: "/patrocinio/logos/portos-de-imbituba-e-laguna.png",
+    video: "portos-de-imbituba-e-laguna",
     fotos: [
       { arquivo: "13", legenda: "Totem dos patrocinadores Bronze, ao lado do palco" },
       { arquivo: "faixa", legenda: "Faixa de patrocinadores do backdrop: Portos de Imbituba e Laguna entre os patrocinadores Bronze", largo: true },
