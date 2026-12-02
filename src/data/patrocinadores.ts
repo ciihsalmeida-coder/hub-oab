@@ -34,6 +34,18 @@ export const PATROCINADORES: Patrocinador[] = [
       ...FOTOS_GERAIS,
     ],
   },
+  {
+    slug: "portos-de-imbituba-e-laguna",
+    token: "ee34edae6212",
+    nome: "Portos de Imbituba e Laguna",
+    cota: "Patrocinador Bronze",
+    logo: "/patrocinio/logos/portos-de-imbituba-e-laguna.png",
+    fotos: [
+      { arquivo: "13", legenda: "Totem dos patrocinadores Bronze, ao lado do palco" },
+      { arquivo: "faixa", legenda: "Faixa de patrocinadores do backdrop: Portos de Imbituba e Laguna entre os patrocinadores Bronze", largo: true },
+      ...FOTOS_GERAIS,
+    ],
+  },
 ];
 
 export function buscarPatrocinador(codigo: string) {
