@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { Salvar } from "@/components/Botoes";
 import { Assinatura, FaixaLocal, MzenTopo, SeloMzen } from "@/components/Marca";
 import { MarqueComissoes } from "@/components/MarqueComissoes";
-import { buscarPatrocinador } from "@/data/patrocinadores";
+import { buscarPatrocinador, VIDEOS_URL } from "@/data/patrocinadores";
 
 // Kit do patrocinador: link secreto com as fotos em que a marca aparece no congresso.
 export default async function KitPatrocinador({
@@ -80,8 +80,8 @@ export default async function KitPatrocinador({
             </h2>
             <div className="mt-3 overflow-hidden rounded-2xl bg-card shadow-sm">
               <video
-                src={`/patrocinio/videos/${p.video}.mp4`}
-                poster={`/patrocinio/videos/${p.video}.jpg`}
+                src={`${VIDEOS_URL}/${p.video}.mp4`}
+                poster={`${VIDEOS_URL}/${p.video}.jpg`}
                 controls
                 playsInline
                 preload="metadata"
@@ -89,7 +89,7 @@ export default async function KitPatrocinador({
               />
               <div className="p-3">
                 <Salvar
-                  url={`/patrocinio/videos/${p.video}.mp4`}
+                  url={`${VIDEOS_URL}/${p.video}.mp4`}
                   titulo={`${p.nome} - congresso OAB`}
                   tipo="video"
                   evento="baixou_video"
