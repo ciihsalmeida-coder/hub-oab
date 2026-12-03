@@ -10,6 +10,9 @@ on:
       limite:
         description: "Opcional: analisar só N fotos (teste)"
         default: ""
+      videos:
+        description: "1 = 'pastas' são slugs (ou 'todos'); gera os vídeos dos patrocinadores"
+        default: ""
       trechos:
         description: "1 = 'pastas' são id:inicio:duracao; corta trechos"
         default: ""
@@ -44,4 +47,5 @@ jobs:
           ORIGINAIS: ${{ inputs.originais }}
           QUADROS: ${{ inputs.quadros }}
           TRECHOS: ${{ inputs.trechos }}
+          VIDEOS: ${{ inputs.videos }}
         run: python scripts/patrocinio/marcas.py $PASTAS

@@ -1,0 +1,240 @@
+[
+ {
+  "slug": "til",
+  "token": "4daed72616a4",
+  "nome": "TIL",
+  "cota_chave": "Platinum",
+  "logo": "/patrocinio/logos/til-terminal-investment-limited.png"
+ },
+ {
+  "slug": "portonave",
+  "token": "28d881cd6379",
+  "nome": "Portonave",
+  "cota_chave": "Diamante",
+  "logo": "/patrocinio/logos/portonave.png"
+ },
+ {
+  "slug": "abtp",
+  "token": "a91b09673301",
+  "nome": "ABTP",
+  "cota_chave": "Diamante",
+  "logo": "/patrocinio/logos/abtp.png"
+ },
+ {
+  "slug": "jbs-terminais",
+  "token": "60177acac751",
+  "nome": "JBS Terminais",
+  "cota_chave": "Diamante",
+  "logo": "/patrocinio/logos/jbs-terminais.png"
+ },
+ {
+  "slug": "atp",
+  "token": "150ca30c2ca4",
+  "nome": "ATP",
+  "cota_chave": "Ouro",
+  "logo": "/patrocinio/logos/atp.png"
+ },
+ {
+  "slug": "santos-brasil",
+  "token": "3a8939665a09",
+  "nome": "Santos Brasil",
+  "cota_chave": "Ouro",
+  "logo": "/patrocinio/logos/santos-brasil.png"
+ },
+ {
+  "slug": "abratec",
+  "token": "89a9995ca3af",
+  "nome": "ABRATEC",
+  "cota_chave": "Prata",
+  "logo": "/patrocinio/logos/abratec.png"
+ },
+ {
+  "slug": "abeph",
+  "token": "0a924fca62a4",
+  "nome": "ABEPH",
+  "cota_chave": "Prata",
+  "logo": "/patrocinio/logos/abeph.png"
+ },
+ {
+  "slug": "dp-world",
+  "token": "ad722e065ae4",
+  "nome": "DP World",
+  "cota_chave": "Prata",
+  "logo": "/patrocinio/logos/dp-world.png"
+ },
+ {
+  "slug": "polv",
+  "token": "60759481d2cf",
+  "nome": "POLV",
+  "cota_chave": "Prata",
+  "logo": "/patrocinio/logos/polv.png"
+ },
+ {
+  "slug": "fenop",
+  "token": "95a6872f0400",
+  "nome": "FENOP",
+  "cota_chave": "Prata",
+  "logo": "/patrocinio/logos/fenop.png"
+ },
+ {
+  "slug": "tcp",
+  "token": "cf059b72dde5",
+  "nome": "TCP (com CMPort)",
+  "cota_chave": "Prata",
+  "logo": "/patrocinio/logos/tcp.png"
+ },
+ {
+  "slug": "multilog",
+  "token": "504788318487",
+  "nome": "Multilog",
+  "cota_chave": "Prata",
+  "logo": "/patrocinio/logos/multilog.png"
+ },
+ {
+  "slug": "porto-sao-francisco-do-sul",
+  "token": "99fbe885a082",
+  "nome": "Porto de São Francisco do Sul",
+  "cota_chave": "Prata",
+  "logo": "/patrocinio/logos/porto-sao-francisco-do-sul.png"
+ },
+ {
+  "slug": "apm-terminals",
+  "token": "fdec3930b5ae",
+  "nome": "APM Terminals",
+  "cota_chave": "Prata",
+  "logo": "/patrocinio/logos/apm-terminals.png"
+ },
+ {
+  "slug": "pcfa",
+  "token": "b5ba2e26a706",
+  "nome": "PCFA",
+  "cota_chave": "Advocacia Nacional",
+  "logo": "/patrocinio/logos/pcfa.png"
+ },
+ {
+  "slug": "abac",
+  "token": "7146c99a7c44",
+  "nome": "ABAC",
+  "cota_chave": "Bronze",
+  "logo": "/patrocinio/logos/abac.png"
+ },
+ {
+  "slug": "abtra",
+  "token": "d8509a0496e9",
+  "nome": "ABTRA",
+  "cota_chave": "Bronze",
+  "logo": "/patrocinio/logos/abtra.png"
+ },
+ {
+  "slug": "tesc",
+  "token": "f13d872f96f7",
+  "nome": "TESC",
+  "cota_chave": "Bronze",
+  "logo": "/patrocinio/logos/tesc.png"
+ },
+ {
+  "slug": "cmaa",
+  "token": "54951e08bf43",
+  "nome": "CMAA",
+  "cota_chave": "Bronze",
+  "logo": "/patrocinio/logos/cmaa.png"
+ },
+ {
+  "slug": "sinditrade",
+  "token": "7fcfd49fc59c",
+  "nome": "Sinditrade",
+  "cota_chave": "Bronze",
+  "logo": "/patrocinio/logos/sinditrade.png"
+ },
+ {
+  "slug": "sopesp",
+  "token": "26b9369d215b",
+  "nome": "SOPESP",
+  "cota_chave": "Bronze",
+  "logo": "/patrocinio/logos/sopesp.png"
+ },
+ {
+  "slug": "zp21",
+  "token": "6784e0a9a639",
+  "nome": "ZP21",
+  "cota_chave": "Bronze",
+  "logo": "/patrocinio/logos/zp21.png"
+ },
+ {
+  "slug": "gnc-aduaneira",
+  "token": "1e751355e6bc",
+  "nome": "GNC Aduaneira",
+  "cota_chave": "Bronze",
+  "logo": "/patrocinio/logos/gnc-aduaneira.png"
+ },
+ {
+  "slug": "portos-de-imbituba-e-laguna",
+  "token": "ee34edae6212",
+  "nome": "Portos de Imbituba e Laguna",
+  "cota_chave": "Bronze",
+  "logo": "/patrocinio/logos/portos-de-imbituba-e-laguna.png"
+ },
+ {
+  "slug": "ibdmar",
+  "token": "d657a949e375",
+  "nome": "IBDMAR",
+  "cota_chave": "Apoio",
+  "logo": "/patrocinio/logos/ibdmar.png"
+ },
+ {
+  "slug": "acif",
+  "token": "5d472c3ae1e8",
+  "nome": "ACIF",
+  "cota_chave": "Apoio",
+  "logo": "/patrocinio/logos/acif.png"
+ },
+ {
+  "slug": "unicesusc",
+  "token": "27d24fafcd5a",
+  "nome": "UNICESUSC",
+  "cota_chave": "Apoio",
+  "logo": "/patrocinio/logos/unicesusc.png"
+ },
+ {
+  "slug": "ibi",
+  "token": "f51e1957a425",
+  "nome": "IBI",
+  "cota_chave": "Apoio",
+  "logo": "/patrocinio/logos/ibi.png"
+ },
+ {
+  "slug": "maritime-law-academy",
+  "token": "351d266d79d8",
+  "nome": "Maritime Law Academy",
+  "cota_chave": "Apoio",
+  "logo": "/patrocinio/logos/maritime-law-academy.png"
+ },
+ {
+  "slug": "ibl",
+  "token": "078f5cb991f8",
+  "nome": "IBL",
+  "cota_chave": "Apoio",
+  "logo": "/patrocinio/logos/ibl.png"
+ },
+ {
+  "slug": "brasil-export",
+  "token": "e2fb7abe4d47",
+  "nome": "Brasil Export",
+  "cota_chave": "Apoio",
+  "logo": "/patrocinio/logos/brasil-export.png"
+ },
+ {
+  "slug": "camara-maritima",
+  "token": "6ad0d2bd6189",
+  "nome": "Câmara Marítima",
+  "cota_chave": "Apoio",
+  "logo": "/patrocinio/logos/camara-maritima.png"
+ },
+ {
+  "slug": "revista-direito-aduaneiro",
+  "token": "0f58c8c20727",
+  "nome": "Revista Direito Aduaneiro, Marítimo e Portuário",
+  "cota_chave": "Apoio",
+  "logo": "/patrocinio/logos/revista-direito-aduaneiro.png"
+ }
+]

@@ -141,6 +141,10 @@ def miniatura(item):
 
 
 def main(pastas):
+    if os.environ.get("VIDEOS"):
+        import videos
+        videos.main([x for x in pastas if x != "todos"])
+        return
     if os.environ.get("TRECHOS"):
         # "pastas" = itens id:inicio:duracao; corta o trecho em 1080p alta qualidade e sobe no storage.
         import subprocess, tempfile
