@@ -11,6 +11,7 @@ export type Patrocinador = {
   logo: string;
   fotos: FotoPatrocinio[];
   destaque?: string; // ação própria da marca no evento (ex.: sacolas)
+  representantes?: string[]; // slugs de palestrantes da empresa/entidade
   video?: string; // <slug>.mp4/.jpg em storage fotos/patrocinio/videos
 };
 
@@ -22,6 +23,7 @@ export const FOTOS_GERAIS: FotoPatrocinio[] = [
 export const PATROCINADORES: Patrocinador[] = [
   {
     slug: "til",
+    representantes: ["diego-de-paula"],
     token: "4daed72616a4",
     nome: "TIL",
     cota: "Patrocinador Platinum",
@@ -56,6 +58,7 @@ export const PATROCINADORES: Patrocinador[] = [
   },
   {
     slug: "abtp",
+    representantes: ["jesualdo-silva"],
     token: "a91b09673301",
     nome: "ABTP",
     cota: "Patrocinador Diamante",
@@ -69,6 +72,7 @@ export const PATROCINADORES: Patrocinador[] = [
   },
   {
     slug: "jbs-terminais",
+    representantes: ["jorge-dantas-jr"],
     token: "60177acac751",
     nome: "JBS Terminais",
     cota: "Patrocinador Diamante",
@@ -82,6 +86,7 @@ export const PATROCINADORES: Patrocinador[] = [
   },
   {
     slug: "atp",
+    representantes: ["murillo-barbosa", "gabriela-costa", "fabio-moya-diez"],
     token: "150ca30c2ca4",
     nome: "ATP",
     cota: "Patrocinador Ouro",
@@ -95,6 +100,7 @@ export const PATROCINADORES: Patrocinador[] = [
   },
   {
     slug: "santos-brasil",
+    representantes: ["gabriel-jacques-de-moura"],
     token: "3a8939665a09",
     nome: "Santos Brasil",
     cota: "Patrocinador Ouro",
@@ -108,6 +114,7 @@ export const PATROCINADORES: Patrocinador[] = [
   },
   {
     slug: "abratec",
+    representantes: ["caio-marcelo-morel-correa"],
     token: "89a9995ca3af",
     nome: "ABRATEC",
     cota: "Patrocinador Prata",
@@ -121,6 +128,7 @@ export const PATROCINADORES: Patrocinador[] = [
   },
   {
     slug: "abeph",
+    representantes: ["beatriz-gallotti"],
     token: "0a924fca62a4",
     nome: "ABEPH",
     cota: "Patrocinador Prata",
@@ -160,6 +168,7 @@ export const PATROCINADORES: Patrocinador[] = [
   },
   {
     slug: "fenop",
+    representantes: ["sergio-aquino"],
     token: "95a6872f0400",
     nome: "FENOP",
     cota: "Patrocinador Prata",
@@ -225,6 +234,7 @@ export const PATROCINADORES: Patrocinador[] = [
   },
   {
     slug: "pcfa",
+    representantes: ["pedro-calmon-neto"],
     token: "b5ba2e26a706",
     nome: "PCFA",
     cota: "Advocacia Nacional",
@@ -251,6 +261,7 @@ export const PATROCINADORES: Patrocinador[] = [
   },
   {
     slug: "abtra",
+    representantes: ["angelino-caputo-e-oliveira"],
     token: "d8509a0496e9",
     nome: "ABTRA",
     cota: "Patrocinador Bronze",
@@ -355,6 +366,7 @@ export const PATROCINADORES: Patrocinador[] = [
   },
   {
     slug: "ibdmar",
+    representantes: ["tiago-zanella"],
     token: "d657a949e375",
     nome: "IBDMAR",
     cota: "Apoio",
@@ -397,6 +409,7 @@ export const PATROCINADORES: Patrocinador[] = [
   },
   {
     slug: "ibi",
+    representantes: ["mario-povia"],
     token: "f51e1957a425",
     nome: "IBI",
     cota: "Apoio",
@@ -411,6 +424,7 @@ export const PATROCINADORES: Patrocinador[] = [
   },
   {
     slug: "maritime-law-academy",
+    representantes: ["eliane-maria-octaviano-martins"],
     token: "351d266d79d8",
     nome: "Maritime Law Academy",
     cota: "Apoio",

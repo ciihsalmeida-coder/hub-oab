@@ -3,6 +3,9 @@ import { Salvar } from "@/components/Botoes";
 import { Assinatura, FaixaLocal, MzenTopo, SeloMzen } from "@/components/Marca";
 import { MarqueComissoes } from "@/components/MarqueComissoes";
 import { buscarPatrocinador, VIDEOS_URL } from "@/data/patrocinadores";
+import { buscarRepresentantes } from "@/lib/patrocinio";
+
+export const revalidate = 300;
 
 // Kit do patrocinador: link secreto com as fotos em que a marca aparece no congresso.
 export default async function KitPatrocinador({
@@ -13,6 +16,7 @@ export default async function KitPatrocinador({
   const { codigo } = await params;
   const p = buscarPatrocinador(codigo);
   if (!p) notFound();
+  const reps = await buscarRepresentantes(p.representantes ?? []);
 
   return (
     <main>
@@ -66,6 +70,76 @@ export default async function KitPatrocinador({
             <li>Diretores da ANTAQ, desembargadores e lideranças do setor portuário e aduaneiro</li>
           </ul>
         </section>
+
+        {reps.length > 0 && (
+          <section>
+            <h2 className="text-sm font-extrabold tracking-[0.15em] text-navy uppercase">
+              {reps.length > 1 ? "Seus representantes no palco" : "Seu representante no palco"}
+            </h2>
+            <div className="mt-3 space-y-4">
+              {reps.map((r) => (
+                <article key={r.slug} className="overflow-hidden rounded-2xl border border-line bg-card">
+                  <div className="flex items-center gap-3 p-4">
+                    {r.foto_url && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={r.foto_url} alt="" className="h-14 w-14 shrink-0 rounded-full object-cover" />
+                    )}
+                    <div className="min-w-0">
+                      <p className="font-extrabold text-navy">{r.nome}</p>
+                      <p className="text-xs text-muted">{r.cargo}</p>
+                      {r.painel && (
+                        <p className="mt-1 text-xs font-semibold text-wine">
+                          {r.painel.numero ? `Painel ${r.painel.numero}: ` : ""}
+                          {r.painel.titulo}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                  {r.falas.map((f) => (
+                    <blockquote key={f.id} className="border-t border-line px-4 py-3 text-sm leading-snug font-semibold">
+                      “{f.texto}”
+                    </blockquote>
+                  ))}
+                  {r.cortes.length > 0 && (
+                    <div className="flex snap-x gap-3 overflow-x-auto border-t border-line p-4">
+                      {r.cortes.map((c) => (
+                        <figure key={c.id} className="w-48 shrink-0 snap-start">
+                          <video
+                            src={c.video_web_url ?? c.video_url!}
+                            poster={c.capa_url ?? undefined}
+                            controls
+                            playsInline
+                            preload="none"
+                            className="aspect-[9/16] w-full rounded-xl bg-navy object-cover"
+                          />
+                          <figcaption className="mt-2 text-xs leading-tight font-bold">{c.titulo}</figcaption>
+                          <Salvar
+                            url={c.video_url}
+                            titulo={c.titulo}
+                            tipo="video"
+                            evento="baixou_video"
+                            alvo={`patrocinador-${p.slug}`}
+                            className="mt-2"
+                          />
+                        </figure>
+                      ))}
+                    </div>
+                  )}
+                  {r.fotos.length > 0 && (
+                    <div className="grid grid-cols-2 gap-2 border-t border-line p-4 sm:grid-cols-4">
+                      {r.fotos.map((f) => (
+                        <a key={f.id} href={f.url} target="_blank" rel="noreferrer" className="block overflow-hidden rounded-xl bg-fog">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={f.miniatura_url ?? f.url} alt={`Foto de ${r.nome} no congresso`} loading="lazy" className="block aspect-square w-full object-cover" />
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
 
         {p.destaque && (
           <p className="rounded-2xl bg-navy p-4 text-center font-semibold text-white">
